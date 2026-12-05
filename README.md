@@ -1,14 +1,18 @@
 # FlowTrakka
 
-FlowTrakka is a Chrome extension that tracks the time you actively spend on documents, with no manual timers.
+FlowTrakka tracks the time you actively spend studying documents, with no manual timers. It works as a Chrome extension on desktop and as a web app on your phone.
 
-**[Add it from the Chrome Web Store](https://chromewebstore.google.com/detail/flowtrakka-document-focus/bhbljihknmkdfmijnlhhodhngiibagka)** · [Web app](https://flowtrakka-pwa.vercel.app)
+**[Add it from the Chrome Web Store](https://chromewebstore.google.com/detail/flowtrakka-document-focus/bhbljihknmkdfmijnlhhodhngiibagka)** · [Use it on your phone](https://flowtrakka-pwa.vercel.app)
 
 ## Why It Exists
 
 I built FlowTrakka because I loved the concept behind [WakaTime](https://wakatime.com), which tracks coding time automatically. So I thought: why not bring the same idea to studying and academic research?
 
-## What It Does
+## On Your Phone
+
+The [FlowTrakka web app](https://flowtrakka-pwa.vercel.app) brings study tracking to mobile. It is an installable, offline-first PDF reader that keeps your data on the device with IndexedDB. Its source is maintained separately; the sections below cover the Chrome extension in this repository.
+
+## What the Extension Does
 
 - Detects PDFs, slides, documents and spreadsheets, including Google Docs, Slides, Sheets, Forms and Drive files, plus OneDrive and Office pages.
 - Counts time while a supported document is active, and stops after 60 seconds without activity.
