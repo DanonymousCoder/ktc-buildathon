@@ -6,7 +6,7 @@ FlowTrakka is a Chrome extension that tracks the time you actively spend on docu
 
 ## Why It Exists
 
-Students and researchers rarely know how much real time goes into their reading and writing. Manual timers are easy to forget, and an open tab is not the same as focused work. FlowTrakka gives you a record of that time without asking you to start or stop anything.
+I built FlowTrakka because I loved the concept behind [WakaTime](https://wakatime.com), which tracks coding time automatically. So I thought: why not bring the same idea to studying and academic research?
 
 ## What It Does
 
