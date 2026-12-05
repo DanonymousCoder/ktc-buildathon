@@ -36,3 +36,31 @@ flowchart LR
 - **Built for Manifest V3.** Chrome can suspend the service worker, so tracking state is saved to storage and restored when a one-minute alarm or a browser event wakes it.
 - **No page content access.** Documents are recognised from the tab's address, title and icon. This avoids reading file contents, but detection can miss sites it does not know.
 - **A small serverless backend.** A Cloudflare Worker with D1 serves the leaderboard and website waitlist without a server to keep running.
+
+## Tech Stack
+
+| Layer     | Tools                                      |
+| :-------- | :----------------------------------------- |
+| Extension | JavaScript, React 18, Chrome Manifest V3   |
+| Styling   | Tailwind CSS                               |
+| Build     | Vite with CRXJS                            |
+| Backend   | Cloudflare Workers and D1                  |
+
+## Run It Locally
+
+You need Node.js and npm. No API keys or `.env` file are needed to build the extension.
+
+```bash
+git clone https://github.com/DanonymousCoder/ktc-buildathon.git
+cd ktc-buildathon
+npm install
+npm run build
+```
+
+Then load it in Chrome:
+
+1. Open `chrome://extensions` and turn on **Developer mode**.
+2. Click **Load unpacked** and select the `dist` folder.
+3. To track files on your computer, open the extension's details and enable **Allow access to file URLs**.
+
+Manual test steps are in [QA.md](QA.md).
