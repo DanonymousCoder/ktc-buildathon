@@ -19,3 +19,20 @@ Students and researchers rarely know how much real time goes into their reading 
 ## Privacy
 
 Your tracking data is stored in your browser with `chrome.storage.local`. If you join the leaderboard, only aggregate statistics, your display name and a locally generated ID are shared. Document titles, URLs, contents and session history are not. See the [privacy policy](PRIVACY.md).
+
+## How It Works
+
+```mermaid
+flowchart LR
+    T[Chrome tabs, idle and alarm events] --> B[Background service worker]
+    B <--> S[("chrome.storage.local")]
+    S <--> P[React popup]
+    P -- messages --> B
+    B -- "opt-in aggregate stats" --> W[Cloudflare Worker]
+    W <--> D[(D1 database)]
+```
+
+- **Local first.** Totals live in the browser, so tracking does not depend on the backend.
+- **Built for Manifest V3.** Chrome can suspend the service worker, so tracking state is saved to storage and restored when a one-minute alarm or a browser event wakes it.
+- **No page content access.** Documents are recognised from the tab's address, title and icon. This avoids reading file contents, but detection can miss sites it does not know.
+- **A small serverless backend.** A Cloudflare Worker with D1 serves the leaderboard and website waitlist without a server to keep running.
