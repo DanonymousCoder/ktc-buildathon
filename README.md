@@ -64,3 +64,24 @@ Then load it in Chrome:
 3. To track files on your computer, open the extension's details and enable **Allow access to file URLs**.
 
 Manual test steps are in [QA.md](QA.md).
+
+## Backend
+
+The extension points to the hosted leaderboard by default. For backend work, run the local Node server:
+
+```bash
+npm run leaderboard:server   # http://localhost:8787
+```
+
+To use it, change the **Leaderboard API URL** in the extension's settings. To deploy your own Cloudflare Worker, follow [leaderboard-worker/README.md](leaderboard-worker/README.md).
+
+## Project Layout
+
+```text
+background.js        Tracking engine (service worker)
+src/                 React popup
+manifest.json        Extension manifest
+leaderboard-worker/  Cloudflare Worker and D1 schema
+leaderboard-server/  Local Node backend
+landing_page/        Website
+```
