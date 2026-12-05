@@ -10,7 +10,7 @@ I built FlowTrakka because I loved the concept behind [WakaTime](https://wakatim
 
 ## On Your Phone
 
-The [FlowTrakka web app](https://flowtrakka-pwa.vercel.app) brings study tracking to mobile. It is an installable, offline-first PDF reader that keeps your data on the device with IndexedDB. Its source is maintained separately; the sections below cover the Chrome extension in this repository.
+The [FlowTrakka web app](https://flowtrakka-pwa.vercel.app) brings study tracking to mobile. It is an installable, offline-first PDF reader that saves to your device with IndexedDB first, and syncs study sessions when you are signed in and online. Its source is maintained separately; the sections below cover the Chrome extension in this repository.
 
 ## What the Extension Does
 
