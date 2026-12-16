@@ -140,3 +140,54 @@ waitlistForms.forEach(form => {
     }
   });
 });
+
+// Anonymous visit counts for the FlowTrakka reach dashboard: a random id for this browser, sent
+// once per page view and once per click on "Open the web app" or "Add the Chrome extension",
+// with where the visit came from as a host name (the server turns it into a fixed label).
+// Nothing is sent when Do Not Track or Global Privacy Control is on. See privacy.html.
+(function countVisit() {
+  const base = document.querySelector('meta[name="flowtrakka-metrics-base"]')?.content?.replace(/\/$/, '');
+  const optedOut = navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true;
+  if (!base || optedOut) return;
+
+  let id;
+  try {
+    id = localStorage.getItem('ft_landing_id');
+    if (!id || !/^[A-Za-z0-9_-]{16,64}$/.test(id)) {
+      const bytes = crypto.getRandomValues(new Uint8Array(16));
+      id = btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      localStorage.setItem('ft_landing_id', id);
+    }
+  } catch {
+    return; // storage blocked: don't count rather than count every view as a new visitor
+  }
+
+  const send = body => {
+    const json = JSON.stringify({ anon_id: id, ...body });
+    const url = `${base}/api/metrics/landing`;
+    // text/plain keeps this a simple request (no CORS preflight), and a beacon still goes out
+    // when the click opens another page.
+    try {
+      if (navigator.sendBeacon?.(url, new Blob([json], { type: 'text/plain' }))) return;
+    } catch {}
+    fetch(url, { method: 'POST', body: json, keepalive: true, mode: 'no-cors' }).catch(() => {});
+  };
+
+  const utm = new URLSearchParams(location.search).get('utm_source');
+  let referrer = '';
+  try {
+    const host = document.referrer ? new URL(document.referrer).hostname : '';
+    if (host !== location.hostname) referrer = host;
+  } catch {}
+  send({ kind: 'view', source: utm || referrer });
+
+  document.addEventListener('click', event => {
+    const link = event.target.closest?.('a[href]');
+    if (!link) return;
+    const href = link.href;
+    const target = href.startsWith('https://flowtrakka-pwa.vercel.app') ? 'app'
+      : href.startsWith('https://chromewebstore.google.com/') ? 'extension' : '';
+    if (target) send({ kind: 'click', target });
+  });
+})();
+
