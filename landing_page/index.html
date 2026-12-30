@@ -1,201 +1,1540 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="flowtrakka-api-base" content="https://flowtrakka-leaderboard.flowtrakka.workers.dev" />
-    <meta name="flowtrakka-metrics-base" content="https://flowtrakka-edge.flowtrakka.workers.dev" />
-    <meta name="description" content="FlowTrakka is an offline PDF reader that measures the time you actually read. Private by default, with a web app and a Chrome extension." />
-    <meta property="og:title" content="FlowTrakka: the offline PDF reader that measures your real reading time" />
-    <meta property="og:description" content="FlowTrakka is an offline PDF reader that measures the time you actually read. Private by default, with a web app and a Chrome extension." />
-    <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#1d4ed8" />
-    <title>FlowTrakka: the offline PDF reader that measures your real reading time</title>
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="./landing.css" />
-  </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
-      <nav class="header-nav" aria-label="Primary navigation">
-        <a class="brand" href="#top" aria-label="FlowTrakka home">
-          <span class="brand-mark" aria-hidden="true"><svg class="mark" viewBox="88 104 336 304" fill="none">
-            <rect x="108" y="124" width="296" height="56" rx="28" fill="currentColor"></rect>
-            <rect x="108" y="228" width="176" height="56" rx="28" fill="currentColor"></rect>
-            <circle cx="344" cy="256" r="36" fill="#34d399"></circle>
-            <rect x="108" y="332" width="236" height="56" rx="28" fill="currentColor" fill-opacity=".3"></rect>
-          </svg></span>
-          <span>FlowTrakka</span>
-        </a>
-        <div class="top-nav">
-          <a href="#how">How it works</a>
-          <a href="#ways">Web app &amp; extension</a>
-          <a href="#faq">FAQ</a>
-        </div>
-        <div class="header-actions">
-          <a class="header-action header-action-secondary" href="./privacy.html">Privacy</a>
-          <a class="header-action" href="https://flowtrakka-pwa.vercel.app" target="_blank" rel="noreferrer">Open the web app</a>
-        </div>
-        <button class="menu-button" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
-          <span></span><span></span><span></span>
-        </button>
-      </nav>
-    </header>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1d4ed8">
+<title>FlowTrakka: your reading time, finally measured</title>
+<meta name="description" content="FlowTrakka counts the time you actually spend studying, across documents, slides, notes, and AI study chats.">
+<meta property="og:title" content="FlowTrakka">
+<meta property="og:image" content="/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="flowtrakka-metrics-base" content="https://flowtrakka-edge.flowtrakka.workers.dev">
+<style>
+@font-face { font-family: "Geist"; src: url("fonts/Geist.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("fonts/GeistMono.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Caveat"; src: url("fonts/Caveat.ttf") format("truetype"); font-weight: 400 700; font-display: swap; }
 
-    <div class="menu-overlay" data-menu-close hidden></div>
-    <aside class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" aria-hidden="true" inert>
-      <div class="mobile-menu-header">
-        <span class="mobile-menu-title">Menu</span>
-        <button class="menu-close" type="button" aria-label="Close navigation menu"><span></span><span></span></button>
-      </div>
-      <div class="mobile-menu-links">
-        <a href="#how">How it works</a>
-        <a href="#ways">Web app &amp; extension</a>
-        <a href="#faq">FAQ</a>
+:root {
+  --bg: #ffffff;
+  --surface: #f6f8fc;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --text-2: #475569;
+  --text-3: #64748b;
+  --blue: #1d4ed8;
+  --blue-hover: #1e40af;
+  --navy: #0f172a;
+  --max: 1180px;
+  --gutter: 32px;
+  --nav-h: 72px;
+  --header-top: 32px;
+  --header-space: calc(var(--header-top) + var(--nav-h) + 28px);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Geist", ui-sans-serif, system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+img, svg, video { display: block; }
+[hidden] { display: none !important; }
+button { font: inherit; }
+.wrap { width: min(var(--max), calc(100% - var(--gutter) * 2)); margin: 0 auto; }
+.skip { position: absolute; left: 16px; top: 12px; background: var(--navy); color: #fff; padding: 8px 14px; border-radius: 8px; transform: translateY(-160%); }
+.skip:focus { transform: none; z-index: 60; }
+section[id], #main { scroll-margin-top: 136px; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 52px; padding: 0 24px; border-radius: 10px;
+  font-size: 16px; font-weight: 500; border: 1px solid transparent;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: none; }
+.btn-primary,
+.btn-primary:hover,
+.nav-links a.btn-primary,
+.nav-links a.btn-primary:hover { color: #ffffff; }
+.btn-primary { background: var(--blue); }
+.btn-primary:hover { background: var(--blue-hover); }
+.btn-secondary { background: #fff; color: var(--text); border-color: var(--border); }
+.btn-secondary:hover { background: var(--surface); }
+.btn-ghost { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.28); }
+.btn-ghost:hover { background: rgba(255, 255, 255, 0.08); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.band-hero { position: relative; overflow: hidden; background: #fff; padding-top: var(--header-space); }
+.band-hero::before {
+  content: "";
+  position: absolute;
+  inset: -12% -6% auto;
+  height: 118%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 48% 46% at 14% 22%, rgba(29, 78, 216, 0.14), transparent 68%),
+    radial-gradient(ellipse 42% 40% at 86% 12%, rgba(148, 163, 184, 0.28), transparent 70%),
+    radial-gradient(ellipse 36% 34% at 62% 72%, rgba(29, 78, 216, 0.06), transparent 72%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%);
+  animation: drift 36s ease-in-out infinite alternate;
+}
+.band-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 50%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 50%, transparent 100%);
+}
+@keyframes drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-2%, 1.2%, 0) scale(1.03); }
+}
+
+.site-header {
+  position: fixed;
+  top: var(--header-top);
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  padding: 0 20px;
+  pointer-events: none;
+}
+.nav {
+  pointer-events: auto;
+  position: relative;
+  z-index: 2;
+  display: flex; align-items: center; justify-content: space-between; gap: 36px;
+  width: min(1180px, 100%);
+  min-height: var(--nav-h);
+  padding: 10px 10px 10px 22px;
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  border-radius: 999px;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+  -webkit-backdrop-filter: blur(20px) saturate(1.15);
+  backdrop-filter: blur(20px) saturate(1.15);
+}
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; letter-spacing: -0.02em; color: var(--text); }
+.brand .mark { width: 28px; height: 28px; flex: none; }
+.brand .mark svg { width: 28px; height: 28px; }
+.nav .brand { gap: 12px; font-size: 19px; }
+.nav .brand .mark, .nav .brand .mark svg { width: 34px; height: 34px; }
+.nav-links { display: flex; align-items: center; gap: 30px; }
+.nav-links a { font-size: 16px; color: var(--text-2); transition: color 160ms ease; }
+.nav-links a:hover { color: var(--text); }
+.nav-links .btn { height: 48px; padding: 0 20px; font-size: 15px; font-weight: 700; border-radius: 999px; }
+.menu-btn {
+  display: none; width: 40px; height: 40px; border: 1px solid var(--border); border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9); align-items: center; justify-content: center; cursor: pointer;
+}
+.menu-btn svg { width: 18px; height: 18px; }
+
+.hero {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(460px, 620px);
+  gap: 48px;
+  align-items: center;
+  padding: 48px 0 56px;
+}
+h1 {
+  margin: 0;
+  font-size: clamp(3.75rem, 6.2vw, 5.25rem);
+  font-weight: 600;
+  letter-spacing: -0.048em;
+  line-height: 1.03;
+  max-width: 11ch;
+  color: var(--text);
+}
+.lead {
+  margin: 28px 0 0;
+  max-width: 34ch;
+  font-size: 1.5rem;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+.hero .actions { margin-top: 36px; }
+
+@media (min-width: 861px) {
+  .band-hero {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+  }
+  .band-hero > main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .hero {
+    flex: 1;
+    min-height: calc(100svh - var(--header-space));
+    padding: 28px 0 48px;
+  }
+}
+
+.hero-visual { margin: 0; position: relative; padding-top: 38px; }
+.draft-note {
+  position: absolute;
+  top: 0;
+  right: 108px;
+  margin: 0;
+  color: #64748b;
+  pointer-events: none;
+}
+.draft-note span {
+  display: block;
+  font-family: "Caveat", "Segoe Script", cursive;
+  font-size: 26px;
+  line-height: 1;
+  transform: rotate(-3deg);
+  transform-origin: right center;
+}
+.draft-arrow {
+  position: absolute;
+  top: 16px;
+  right: 86px;
+  width: 36px;
+  height: 58px;
+  pointer-events: none;
+}
+.draft-frame {
+  position: relative;
+  padding: 18px;
+  border: 1px dashed #cbd5e1;
+}
+.draft-frame .tick {
+  position: absolute;
+  width: 10px; height: 10px;
+  border-color: #94a3b8;
+  border-style: solid;
+  border-width: 0;
+}
+.draft-frame .tick.tl { top: -1px; left: -1px; border-top-width: 1px; border-left-width: 1px; }
+.draft-frame .tick.tr { top: -1px; right: -1px; border-top-width: 1px; border-right-width: 1px; }
+.draft-frame .tick.bl { bottom: -1px; left: -1px; border-bottom-width: 1px; border-left-width: 1px; }
+.draft-frame .tick.br { bottom: -1px; right: -1px; border-bottom-width: 1px; border-right-width: 1px; }
+.draft-frame .tick.tm,
+.draft-frame .tick.bm { left: 50%; width: 1px; height: 8px; margin-left: -0.5px; background: #94a3b8; border: 0; }
+.draft-frame .tick.tm { top: -4px; }
+.draft-frame .tick.bm { bottom: -4px; }
+.draft-frame .tick.ml,
+.draft-frame .tick.mr { top: 50%; width: 8px; height: 1px; margin-top: -0.5px; background: #94a3b8; border: 0; }
+.draft-frame .tick.ml { left: -4px; }
+.draft-frame .tick.mr { right: -4px; }
+.reader-window {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 22px 48px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+}
+.reader-chrome {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  height: 42px; padding: 0 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.traffic { display: flex; gap: 6px; }
+.traffic i { width: 8px; height: 8px; border-radius: 50%; background: #cbd5e1; }
+.reader-url { font-size: 12px; color: var(--text-3); text-align: center; }
+.reader-pages { font-size: 12px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.reader-split { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(196px, 0.95fr); }
+.doc-pane { padding: 18px 18px 16px; }
+.doc-pane h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+.doc-kicker { margin: 4px 0 0; font-size: 12px; color: var(--text-3); }
+.bars { display: grid; gap: 7px; margin-top: 14px; }
+.bars i, .term-bars i {
+  display: block; height: 6px; border-radius: 99px; background: #e8eef6;
+}
+.bars i:nth-child(1) { width: 100%; }
+.bars i:nth-child(2) { width: 92%; }
+.bars i:nth-child(3) { width: 78%; }
+.bars i:nth-child(4) { width: 86%; }
+.wave {
+  margin-top: 14px;
+  padding: 8px 10px 6px;
+  border: 1px dashed #d5deea;
+  border-radius: 10px;
+  background: #fbfdff;
+}
+.wave svg { width: 100%; height: 52px; }
+.doc-pane h4 {
+  margin: 14px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.term-bars { display: grid; gap: 6px; margin-top: 8px; }
+.term-bars i:nth-child(1) { width: 88%; }
+.term-bars i:nth-child(2) { width: 64%; }
+.timer-pane {
+  padding: 16px 16px 18px;
+  border-left: 1px solid var(--border);
+  background: #fff;
+}
+.now-row { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.live { display: inline-flex; align-items: center; gap: 8px; }
+.timer-pane .live {
+  gap: 7px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 500;
+}
+.live i {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--blue);
+  box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.12);
+}
+.idle-toggle {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--blue);
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.idle-toggle:hover { color: var(--blue-hover); }
+.timer-kicker { margin: 16px 0 0; font-size: 12px; color: var(--text-3); }
+.timer-pane > b {
+  display: block;
+  margin-top: 2px;
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  color: var(--text);
+}
+.goal-row {
+  display: flex; justify-content: space-between; gap: 12px;
+  margin-top: 12px;
+  font-size: 12px; color: var(--text-2);
+}
+.goal-row + .goal-row { margin-top: 6px; }
+.goal-track {
+  margin-top: 8px;
+  height: 6px;
+  border-radius: 99px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+.goal-track span { display: block; width: 60%; height: 100%; background: var(--blue); border-radius: inherit; }
+.streak-line { margin: 14px 0 0; font-size: 12px; color: var(--text-2); }
+.streak-line b { color: var(--text); font-weight: 600; }
+.streak-dots { display: flex; gap: 5px; margin-top: 8px; }
+.streak-dots i {
+  width: 14px; height: 14px; border-radius: 4px; background: var(--blue);
+}
+.streak-dots i.today {
+  background: transparent;
+  border: 1px dashed #93c5fd;
+}
+.hero-visual.is-idle .timer-pane .live { color: var(--text-3); background: #f8fafc; }
+.hero-visual.is-idle .live i { background: #94a3b8; box-shadow: none; }
+.hero-visual.is-idle .timer-pane > b { color: var(--text-3); }
+.demo-time, .person .hrs {
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.band { padding: 80px 0; }
+.band h2 {
+  margin: 0;
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  max-width: 16ch;
+  color: var(--text);
+}
+.band .intro {
+  margin: 20px 0 0;
+  max-width: 46ch;
+  color: var(--text-2);
+}
+.band-white { background: #fff; }
+.band-tint {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.showcase {
+  margin-top: 36px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.05);
+}
+.showcase-chrome {
+  display: flex; align-items: center; gap: 12px;
+  height: 44px; padding: 0 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.showcase-chrome span:last-child { font-size: 13px; color: var(--text-3); }
+.demo-frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #f8fafc; }
+.demo-video, .demo-stage { width: 100%; height: 100%; }
+.demo-video { object-fit: cover; background: #f8fafc; }
+.demo-stage { position: relative; }
+.chapter {
+  position: absolute; inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 36px 40px 28px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(18px);
+  transition: opacity 420ms ease, transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.chapter.on { opacity: 1; pointer-events: auto; transform: none; }
+.chapter.leaving { transform: translateX(-14px); }
+.laptop { width: min(760px, 86%); }
+.laptop-screen {
+  position: relative;
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 14px 14px 0 0;
+  overflow: hidden;
+  box-shadow: 0 16px 32px rgba(15, 23, 42, 0.08);
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+.laptop:hover .laptop-screen { transform: translateY(-2px); box-shadow: 0 20px 36px rgba(15, 23, 42, 0.1); }
+.laptop-bar {
+  display: flex; align-items: center; gap: 10px;
+  height: 36px; padding: 0 12px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  font-size: 12px; color: var(--text-3);
+}
+.doc {
+  padding: 18px 24px 58px;
+  min-height: 292px;
+}
+.doc .kicker { margin: 0; font-size: 11px; letter-spacing: 0.02em; color: var(--text-3); }
+.doc h3 { margin: 6px 0 0; font-size: 22px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.15; }
+.doc p { margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: var(--text-2); }
+.doc h4 { margin: 12px 0 0; font-size: 13px; font-weight: 500; letter-spacing: -0.02em; color: var(--text); }
+.doc ul { margin: 6px 0 0; padding: 0 0 0 16px; color: var(--text-2); font-size: 12.5px; line-height: 1.45; }
+.doc li + li { margin-top: 2px; }
+.doc .callout {
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  background: var(--surface);
+  border-left: 3px solid var(--blue);
+  border-radius: 0 8px 8px 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+.doc .callout b { display: block; margin-bottom: 2px; font-weight: 500; color: var(--text); }
+.ext-badge {
+  position: absolute; right: 16px; bottom: 16px;
+  display: flex; align-items: center; gap: 12px;
+  padding: 8px 12px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+  font-size: 12px; color: var(--text-2);
+}
+.ext-badge b, .island b, .dash .big, .demo-time {
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+.laptop-base {
+  height: 12px;
+  margin: 0 -18px;
+  background: #e2e8f0;
+  border-radius: 0 0 16px 16px;
+}
+.laptop-base::after {
+  content: "";
+  display: block;
+  width: 88px; height: 4px;
+  margin: 4px auto 0;
+  border-radius: 99px;
+  background: #cbd5e1;
+}
+.ai-split {
+  width: min(860px, 90%);
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 16px;
+  align-items: stretch;
+}
+.chat, .dash {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+.chat:hover, .dash:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(15, 23, 42, 0.06); }
+.chat-head, .dash-head {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px; color: var(--text-3);
+}
+.chat-body { padding: 16px; display: grid; gap: 10px; }
+.bubble {
+  max-width: 92%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.bubble.you { justify-self: end; background: var(--blue); color: #fff; }
+.bubble.ai { background: var(--surface); color: var(--text); }
+.dash { padding: 0 0 18px; }
+.dash-head { display: flex; justify-content: space-between; align-items: center; }
+.dash .big {
+  margin: 18px 16px 0;
+  font-size: 36px;
+}
+.dash .note { margin: 10px 16px 0; font-size: 13px; color: var(--text-2); }
+.iphone {
+  position: relative;
+  width: 246px;
+  aspect-ratio: 9 / 19.5;
+  padding: 7px;
+  border-radius: 44px;
+  background: linear-gradient(155deg, #4b5568 0%, #1f2937 16%, #0b1220 48%, #1e293b 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.18),
+    inset 0 0 0 2.5px #0b1220,
+    0 1px 1px rgba(15, 23, 42, 0.16),
+    0 14px 28px rgba(15, 23, 42, 0.14),
+    0 32px 56px rgba(15, 23, 42, 0.12);
+  transition: transform 220ms ease;
+}
+.iphone:hover { transform: translateY(-2px); }
+.iphone .side {
+  position: absolute;
+  width: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #334155, #e2e8f0 38%, #64748b);
+  box-shadow: 0 0 0 0.5px rgba(15, 23, 42, 0.35);
+}
+.iphone .side-action { left: -3.5px; top: 16.8%; height: 5.2%; }
+.iphone .side-vol-up { left: -3.5px; top: 24.2%; height: 8%; }
+.iphone .side-vol-down { left: -3.5px; top: 33.6%; height: 8%; }
+.iphone .side-power {
+  right: -3.5px;
+  top: 25.8%;
+  height: 12.4%;
+  background: linear-gradient(270deg, #334155, #e2e8f0 38%, #64748b);
+}
+.iphone-screen {
+  position: relative;
+  height: 100%;
+  background: #fff;
+  border-radius: 37px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.28);
+}
+.ios-status {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  z-index: 2;
+  height: 44px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 16px 8px;
+  color: #0f172a;
+  pointer-events: none;
+}
+.ios-time {
+  width: 52px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.ios-tray {
+  width: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.ios-tray svg { display: block; }
+.island {
+  position: absolute;
+  top: 11px;
+  left: 50%;
+  z-index: 3;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 94px;
+  height: 26px;
+  background: #000;
+  color: #fff;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  white-space: nowrap;
+}
+.island i { width: 6px; height: 6px; border-radius: 50%; background: #60a5fa; flex: none; }
+.island b { color: #fff; font-size: 11px; letter-spacing: -0.04em; }
+.island .sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0);
+  white-space: nowrap; border: 0;
+}
+.iphone-body { height: 100%; padding: 50px 14px 22px; overflow: hidden; }
+.home-bar {
+  position: absolute;
+  left: 50%;
+  bottom: 7px;
+  width: 78px;
+  height: 4px;
+  border-radius: 99px;
+  background: #0f172a;
+  transform: translateX(-50%);
+  opacity: 0.9;
+}
+.iphone-screen .kicker { margin: 0; font-size: 11px; color: var(--text-3); }
+.iphone-screen h3 { margin: 6px 0 0; font-size: 16px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.2; }
+.iphone-screen p { margin: 7px 0 0; font-size: 11.5px; line-height: 1.45; color: var(--text-2); }
+.iphone-screen h4 { margin: 10px 0 0; font-size: 12px; font-weight: 500; color: var(--text); }
+.iphone-screen ul { margin: 5px 0 0; padding: 0 0 0 14px; color: var(--text-2); font-size: 11px; line-height: 1.4; }
+.iphone-screen li + li { margin-top: 2px; }
+.iphone-screen .callout {
+  margin: 9px 0 0;
+  padding: 7px 8px;
+  background: var(--surface);
+  border-left: 3px solid var(--blue);
+  border-radius: 0 7px 7px 0;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+.iphone-screen .callout b { display: block; margin-bottom: 2px; font-weight: 500; color: var(--text); }
+.demo-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 12px 14px;
+  border-top: 1px solid var(--border);
+  background: #fff;
+}
+.demo-toggle {
+  height: 36px; padding: 0 16px; border-radius: 8px;
+  border: 1px solid var(--blue); background: var(--blue);
+  color: #fff; font-size: 13px; cursor: pointer;
+}
+.demo-toggle:hover { background: var(--blue-hover); border-color: var(--blue-hover); }
+.chapters { position: relative; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.chapters button {
+  border: 0; background: none; padding: 6px 0;
+  color: var(--text-3); font-size: 13px; cursor: pointer;
+  transition: color 160ms ease;
+}
+.chapters button:hover { color: var(--text); }
+.chapters button[aria-pressed="true"] { color: var(--blue); }
+.tab-ink {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 0;
+  background: var(--blue);
+  border-radius: 99px;
+  transform: translateX(0);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), width 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px 72px;
+  margin-top: 40px;
+}
+.feature h3 { margin: 0 0 10px; font-size: 20px; font-weight: 500; letter-spacing: -0.02em; }
+.feature p { margin: 0; max-width: 36ch; color: var(--text-2); font-size: 16px; }
+.anywhere {
+  margin-top: 48px;
+  padding-top: 40px;
+  border-top: 1px solid var(--border);
+}
+.anywhere h3 {
+  margin: 0;
+  font-size: clamp(26px, 3vw, 32px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+.anywhere p { margin: 16px 0 0; max-width: 52ch; color: var(--text-2); }
+.places {
+  display: flex; flex-wrap: wrap; gap: 10px 28px;
+  margin: 28px 0 0; padding: 0; list-style: none;
+  color: var(--text); font-size: 15px;
+}
+.places li { color: var(--text-2); }
+.places a { color: var(--blue); }
+.places a:hover { color: var(--blue-hover); }
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(280px, 1fr);
+  gap: 72px;
+  align-items: center;
+}
+.board {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.05);
+  overflow: hidden;
+}
+.board-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 18px 20px 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.board-head b { font-size: 15px; font-weight: 500; }
+.board-head span { font-size: 13px; color: var(--text-3); }
+.person {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 16px;
+  width: 100%;
+  padding: 14px 20px;
+  border: 0;
+  border-top: 1px solid var(--border);
+  background: #fff;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  transition: background-color 180ms ease;
+}
+.person:first-of-type { border-top: 0; }
+.person:hover { background: #f8fafc; }
+button.person { cursor: pointer; }
+.person b { font-weight: 500; font-size: 15px; }
+.person .src { font-size: 13px; color: var(--text-3); }
+.person .when { font-size: 13px; color: var(--text-2); text-align: right; }
+.person.quiet .when { color: var(--blue); }
+.person.sent .when { color: var(--text-2); }
+.person .hrs { font-size: 13px; color: var(--text-2); text-align: right; }
+
+#group { padding: 120px 0; }
+.streak-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  gap: 40px;
+  align-items: center;
+  padding: 56px 52px;
+  background: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 28px;
+  color: #fff;
+}
+.band .streak-showcase h2 {
+  max-width: 12ch;
+  color: #fff;
+}
+.streak-showcase .intro {
+  margin-top: 16px;
+  max-width: 36ch;
+  color: #cbd5e1;
+}
+.streak-points {
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+.streak-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: #e2e8f0;
+  font-size: 15px;
+}
+.streak-points svg { width: 16px; height: 16px; margin-top: 3px; flex: none; }
+.streak-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.streak-card, .board-card {
+  background: #1e293b;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  padding: 16px;
+  min-height: 100%;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.22);
+}
+.streak-card .label, .board-card .label {
+  margin: 0;
+  font-size: 13px;
+  color: #94a3b8;
+}
+.streak-card .days {
+  margin: 10px 0 0;
+  font-size: 40px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.streak-card .days span {
+  margin-left: 6px;
+  font-size: 14px;
+  color: #94a3b8;
+  letter-spacing: 0;
+}
+.heat {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-top: 16px;
+}
+.heat i {
+  aspect-ratio: 1;
+  border-radius: 5px;
+  background: rgba(148, 163, 184, 0.16);
+}
+.heat i.mid { background: #60a5fa; }
+.heat i.on { background: #1d4ed8; }
+.heat i.today {
+  background: transparent;
+  border: 1px dashed #93c5fd;
+}
+.heat-legend {
+  display: flex; gap: 14px; flex-wrap: wrap;
+  margin: 14px 0 0;
+  font-size: 12px;
+  color: #94a3b8;
+}
+.heat-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.heat-legend i { width: 8px; height: 8px; border-radius: 2px; background: #1d4ed8; }
+.heat-legend i.today { background: transparent; border: 1px dashed #93c5fd; }
+.board-card .board-top {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+}
+.board-card .label { color: #fff; font-size: 15px; font-weight: 500; }
+.optional {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(29, 78, 216, 0.28);
+  color: #bfdbfe;
+  font-size: 11px;
+  font-weight: 500;
+}
+.board-card .person {
+  grid-template-columns: 1fr auto;
+  padding: 10px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: transparent;
+  color: #fff;
+}
+.board-card .person:first-of-type { border-top: 0; margin-top: 8px; }
+.board-card .person:hover { background: transparent; }
+.board-card .person b { color: #fff; font-size: 14px; }
+.board-card .person .src { color: #94a3b8; }
+.board-card .person .when { color: #cbd5e1; }
+.board-card .person.quiet .when { color: #93c5fd; }
+.board-card .person.sent .when { color: #cbd5e1; }
+.board-card button.person { width: 100%; }
+
+.close {
+  background: var(--navy);
+  color: #fff;
+  padding: 120px 0 104px;
+}
+.close-inner { text-align: center; }
+.close h2 {
+  margin: 0 auto;
+  max-width: none;
+  font-size: clamp(36px, 4.5vw, 52px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  color: #fff;
+}
+.close p { margin: 20px auto 0; max-width: 38ch; color: #cbd5e1; }
+.close .actions { margin-top: 32px; justify-content: center; }
+
+.site-foot { background: var(--navy); color: #94a3b8; padding: 28px 0 56px; }
+.foot {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+  padding-top: 40px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 14px;
+}
+.site-foot .brand { color: #fff; }
+.site-foot a:hover { color: #fff; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .enter {
+    opacity: 0;
+    transform: translateY(14px);
+    animation: rise 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  h1.enter { animation-delay: 40ms; }
+  .lead.enter { animation-delay: 120ms; }
+  .hero .actions.enter { animation-delay: 200ms; }
+  .hero-visual.enter { animation-delay: 280ms; }
+  .live i { animation: pulse 1.8s ease-out infinite; }
+  .hero-visual.is-idle .live i { animation: none; }
+  html.motion .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 560ms ease, transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  html.motion .reveal.in { opacity: 1; transform: none; }
+}
+@keyframes rise {
+  to { opacity: 1; transform: none; }
+}
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(29, 78, 216, 0.28); }
+  70% { box-shadow: 0 0 0 8px rgba(29, 78, 216, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(29, 78, 216, 0); }
+}
+
+@media (max-width: 860px) {
+  :root { --gutter: 20px; --nav-h: 56px; --header-top: 14px; --header-space: calc(var(--header-top) + var(--nav-h) + 22px); }
+  .site-header { padding: 0 16px; }
+  .nav {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    width: 100%;
+    min-height: var(--nav-h);
+    padding: 6px 6px 6px 14px;
+    gap: 8px;
+  }
+  .brand { font-size: 16px; gap: 10px; }
+  .brand .mark, .brand .mark svg { width: 26px; height: 26px; }
+  .nav .brand { font-size: 16px; gap: 10px; }
+  .nav .brand .mark, .nav .brand .mark svg { width: 26px; height: 26px; }
+  .nav-links .btn { height: 44px; padding: 0 16px; font-size: 14px; font-weight: 600; }
+  .nav-links { display: none; grid-column: 1 / -1; }
+  .menu-btn { display: inline-flex; grid-column: 2; grid-row: 1; }
+  .nav.open {
+    border-radius: 28px;
+    padding-bottom: 14px;
+    background: rgba(255, 255, 255, 0.98);
+  }
+  .nav.open .nav-links {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+    padding: 8px 10px 4px;
+  }
+  .nav.open .nav-links a { padding: 10px 0; }
+  .nav.open .nav-links .btn { margin-top: 8px; }
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 28px 0 48px;
+  }
+  section[id], #main { scroll-margin-top: 92px; }
+  h1 { max-width: none; font-size: clamp(2.9rem, 12vw, 3.6rem); line-height: 1.04; }
+  .lead { font-size: 20px; line-height: 1.55; }
+  .btn { height: 48px; font-size: 15px; }
+  .hero-visual { padding-top: 34px; }
+  .draft-note { right: 52px; }
+  .draft-note span { font-size: 22px; }
+  .draft-arrow { right: 28px; top: 14px; width: 32px; height: 48px; }
+  .draft-frame { padding: 10px; }
+  .reader-split { grid-template-columns: 1fr; }
+  .timer-pane { border-left: 0; border-top: 1px solid var(--border); }
+  .reader-url { font-size: 11px; }
+  .streak-showcase { grid-template-columns: 1fr; gap: 28px; padding: 28px 20px; border-radius: 22px; }
+  .band .streak-showcase h2 { max-width: none; }
+  .streak-cards { grid-template-columns: 1fr; }
+  .band { padding: 56px 0; }
+  .feature-grid { grid-template-columns: 1fr; gap: 28px; margin-top: 32px; }
+  .anywhere { margin-top: 36px; padding-top: 32px; }
+  .split { grid-template-columns: 1fr; gap: 28px; }
+  .demo-frame { aspect-ratio: auto; min-height: 0; height: auto; }
+  .demo-stage { height: auto; }
+  .chapter {
+    position: relative;
+    inset: auto;
+    display: none;
+    opacity: 1;
+    transform: none;
+    padding: 16px 12px;
+  }
+  .chapter.on { display: grid; animation: chapter-in 420ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .chapters { width: 100%; }
+  .laptop { width: 100%; }
+  .doc { padding: 14px 14px 56px; min-height: 0; }
+  .doc h3 { font-size: 18px; }
+  .doc p { font-size: 12.5px; }
+  .laptop-base { margin: 0 -8px; }
+  .ai-split { width: 100%; grid-template-columns: 1fr; gap: 10px; }
+  .bubble { font-size: 12px; }
+  .dash .big { font-size: 28px; margin-top: 12px; }
+  .iphone { width: 246px; border-radius: 42px; padding: 6px; }
+  .iphone-screen { border-radius: 36px; }
+  .iphone-body { padding: 46px 13px 22px; }
+  .iphone-screen p { font-size: 11px; margin-top: 6px; }
+  .iphone-screen h4 { margin-top: 8px; }
+  .island { width: 88px; height: 24px; top: 10px; }
+  .ios-status { height: 40px; padding: 0 14px 7px; }
+  .ios-time { font-size: 11px; }
+  .home-bar { width: 74px; bottom: 6px; }
+  .site-foot .foot { display: grid; grid-template-columns: 1fr auto; align-items: center; }
+  .site-foot .foot span { grid-column: 1 / -1; }
+  .demo-bar { flex-direction: column; align-items: stretch; gap: 8px; }
+  .chapters { justify-content: space-between; gap: 4px 8px; }
+  .chapters button { font-size: 12px; }
+  #group { padding: 80px 0; }
+  .close { padding: 88px 0 72px; }
+  .site-foot { padding: 16px 0 48px; }
+}
+
+@keyframes chapter-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .band-hero::before { animation: none; }
+  .chapter, .chapter.on, .btn, .reader, .laptop-screen, .chat, .dash, .iphone, .tab-ink, .person { transition: none; animation: none; }
+  .btn:hover, .reader:hover, .laptop:hover .laptop-screen, .chat:hover, .dash:hover, .iphone:hover { transform: none; }
+}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#top" aria-label="FlowTrakka home">
+        <span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#1d4ed8"/><rect x="7" y="8.2" width="18" height="3.2" rx="1.6" fill="#ffffff"/><rect x="7" y="14.4" width="10.2" height="3.2" rx="1.6" fill="#ffffff"/><circle cx="22.4" cy="16" r="2.15" fill="#bfdbfe"/><rect x="7" y="20.6" width="14" height="3.2" rx="1.6" fill="#ffffff" fill-opacity=".45"/></svg></span>
+        FlowTrakka
+      </a>
+      <div class="nav-links">
+        <a href="#demo">Demo</a>
+        <a href="#features">Features</a>
+        <a href="#group">Group</a>
         <a href="./privacy.html">Privacy</a>
+        <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/flowtrakka-document-focus/bhbljihknmkdfmijnlhhodhngiibagka">Add the Chrome extension</a>
       </div>
-      <div class="mobile-menu-actions">
-        <a class="header-action" href="https://flowtrakka-pwa.vercel.app" target="_blank" rel="noreferrer">Open the web app</a>
-      </div>
-    </aside>
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 18 18" fill="none"><path d="M3 6h12M3 12h12" stroke="#0f172a" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    </nav>
+</header>
 
-    <main id="main">
-      <section class="hero" id="top" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="eyebrow"><span></span> Offline PDF reader and reading timer</p>
-          <h1 id="hero-title">Your reading time, <strong>finally measured.</strong></h1>
-          <p class="hero-text">
-            FlowTrakka is a PDF reader that counts the time you actually spend reading, not the time a tab stayed open. It works offline and keeps your files on your device.
-          </p>
-          <div class="cta-row">
-            <a class="btn-primary" href="https://flowtrakka-pwa.vercel.app" target="_blank" rel="noreferrer">Open the web app</a>
-            <a class="btn-secondary" href="https://chromewebstore.google.com/detail/flowtrakka-document-focus/bhbljihknmkdfmijnlhhodhngiibagka" target="_blank" rel="noreferrer">Add the Chrome extension</a>
-          </div>
-          <ul class="trust-list" aria-label="Product attributes">
-            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Works offline</li>
-            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>PDFs stay on your device</li>
-            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Sign-in is optional</li>
-          </ul>
+<div class="band-hero">
+  <main id="main">
+    <section class="wrap hero">
+      <div>
+        <h1 class="enter">Your reading time, finally measured.</h1>
+        <p class="lead enter">Counts the time you actually spend studying, across documents, slides, and AI study.</p>
+        <div class="actions enter">
+          <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/flowtrakka-document-focus/bhbljihknmkdfmijnlhhodhngiibagka">Add the Chrome extension</a>
+          <a class="btn btn-secondary" href="https://flowtrakka-pwa.vercel.app/">Open the web app</a>
         </div>
-        <div class="hero-media" aria-hidden="true">
-          <div class="hero-panel hero-panel-brand">
-            <svg class="hero-mark" viewBox="88 104 336 304" fill="none">
-              <rect x="108" y="124" width="296" height="56" rx="28" fill="#f8fafc"></rect>
-              <rect x="108" y="228" width="176" height="56" rx="28" fill="#f8fafc"></rect>
-              <circle cx="344" cy="256" r="36" fill="#34d399"></circle>
-              <rect x="108" y="332" width="236" height="56" rx="28" fill="#f8fafc" fill-opacity=".3"></rect>
-            </svg>
-            <div class="timer-card">
-              <p class="timer-label"><span></span> Reading now</p>
-              <p class="timer-clock">00:24:18</p>
-              <div class="timer-bar"><i></i></div>
-              <div class="timer-meta"><span>Today</span><b>1h 12m</b></div>
+      </div>
+      <figure class="hero-visual enter" id="hero-reader" aria-label="FlowTrakka tracking a study session">
+        <p class="draft-note" aria-hidden="true"><span>pauses when you step away</span></p>
+        <svg class="draft-arrow" viewBox="0 0 36 58" fill="none" aria-hidden="true">
+          <path d="M6 4c14 6 20 18 18 36" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M16 36l8 8 8-7" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="draft-frame">
+          <span class="tick tl" aria-hidden="true"></span>
+          <span class="tick tr" aria-hidden="true"></span>
+          <span class="tick bl" aria-hidden="true"></span>
+          <span class="tick br" aria-hidden="true"></span>
+          <span class="tick tm" aria-hidden="true"></span>
+          <span class="tick bm" aria-hidden="true"></span>
+          <span class="tick ml" aria-hidden="true"></span>
+          <span class="tick mr" aria-hidden="true"></span>
+          <div class="reader-window">
+            <div class="reader-chrome">
+              <span class="traffic" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="reader-url">Biology notes, chapter 4.pdf</span>
+              <span class="reader-pages">12 / 48</span>
+            </div>
+            <div class="reader-split">
+              <div class="doc-pane">
+                <h3>Chapter 4: Cellular respiration</h3>
+                <p class="doc-kicker">Study notes</p>
+                <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                <div class="wave" aria-hidden="true">
+                  <svg viewBox="0 0 220 52" fill="none">
+                    <path d="M8 30c16-16 28-16 42 0s28 16 42 0 28-16 42 0 28 16 42 0 22-12 36-4" stroke="#1d4ed8" stroke-width="1.6" stroke-linecap="round"/>
+                    <path d="M8 40h204" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 4"/>
+                  </svg>
+                </div>
+                <h4>Key terms</h4>
+                <div class="term-bars" aria-hidden="true"><i></i><i></i></div>
+              </div>
+              <aside class="timer-pane">
+                <div class="now-row">
+                  <span class="live" id="hero-status"><i aria-hidden="true"></i> <span id="hero-status-text">Reading now</span></span>
+                  <button class="idle-toggle" id="idle-toggle" type="button">Simulate idle</button>
+                </div>
+                <p class="timer-kicker">This session</p>
+                <b id="hero-time">00:24:24</b>
+                <div class="goal-row"><span>Today</span><span>1h 12m</span></div>
+                <div class="goal-row"><span>Daily goal</span><span>2h</span></div>
+                <div class="goal-track" aria-hidden="true"><span></span></div>
+                <p class="streak-line"><b>6</b> day streak</p>
+                <div class="streak-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="today"></i></div>
+              </aside>
             </div>
           </div>
         </div>
-      </section>
+      </figure>
+    </section>
+  </main>
+</div>
 
-      <section class="v2-section" id="how" aria-labelledby="how-title">
-        <p class="v2-kicker">How it works</p>
-        <h2 id="how-title" class="v2-title">Open a PDF. Read. See your real time.</h2>
-        <ol class="steps">
-          <li><span class="step-num">1</span><h3>Add a PDF</h3><p>Import a PDF from your device. It is stored on your device and opens without a connection.</p></li>
-          <li><span class="step-num">2</span><h3>Just read</h3><p>A quiet timer counts only the time you are actively reading. It pauses when you switch tabs, leave the window, or go idle for 30 seconds.</p></li>
-          <li><span class="step-num">3</span><h3>See what you really read</h3><p>Set a daily goal, build streaks, and look back at the hours you actually put in.</p></li>
-        </ol>
-      </section>
-
-      <section class="v2-section v2-alt" id="features" aria-labelledby="features-title">
-        <p class="v2-kicker">Why FlowTrakka</p>
-        <h2 id="features-title" class="v2-title">Built for people who read to learn.</h2>
-        <div class="cards">
-          <article class="v2-card"><h3>An offline-first reader</h3><p>Open your PDFs anywhere, with or without internet. Install it to your home screen like an app.</p></article>
-          <article class="v2-card"><h3>Honest reading time</h3><p>No manual timers, and no inflated hours from a forgotten tab. If you stepped away, the clock stopped.</p></article>
-          <article class="v2-card"><h3>Streaks, and a leaderboard if you want one</h3><p>Streaks keep you consistent. Sign in only if you want to sync your time and join the shared board.</p></article>
-        </div>
-      </section>
-
-      <section class="v2-section" id="ways" aria-labelledby="ways-title">
-        <p class="v2-kicker">Two ways to use it</p>
-        <h2 id="ways-title" class="v2-title">Read in the app, or track in Chrome.</h2>
-        <div class="ways">
-          <article class="v2-card way">
-            <h3>Web app</h3>
-            <p>Read PDFs inside FlowTrakka. Works offline, installs to your home screen, and keeps your library on your device.</p>
-            <a class="btn-primary" href="https://flowtrakka-pwa.vercel.app" target="_blank" rel="noreferrer">Open the web app</a>
-          </article>
-          <article class="v2-card way">
-            <h3>Chrome extension</h3>
-            <p>Measures focused time on PDFs, slides, docs, and sheets as you browse. Already use it? Import your backup into the web app.</p>
-            <a class="btn-secondary" href="https://chromewebstore.google.com/detail/flowtrakka-document-focus/bhbljihknmkdfmijnlhhodhngiibagka" target="_blank" rel="noreferrer">Add the Chrome extension</a>
-          </article>
-        </div>
-      </section>
-
-      <section class="v2-privacy" aria-labelledby="privacy-title">
-        <div>
-          <p class="v2-kicker">Privacy</p>
-          <h2 id="privacy-title" class="v2-title left">Your PDFs stay on your device.</h2>
-          <p>FlowTrakka never uploads your files. If you choose to sign in and sync, we store your reading times and document titles, not the documents. <a href="./privacy.html">Read the full privacy policy</a>.</p>
-        </div>
-      </section>
-
-      <section class="v2-mobile" id="mobile" aria-labelledby="mobile-title">
-        <div>
-          <h2 id="mobile-title">Coming to mobile<span class="dot"></span></h2>
-          <p>Until then, add the web app to your home screen. Want to know when the mobile app lands?</p>
-        </div>
-        <div class="mobile-signup">
-          <form class="waitlist-form" data-waitlist-form data-waitlist-source="mobile" data-success="You are on the list. We will email you when mobile launches." aria-label="Get notified when FlowTrakka launches on mobile">
-            <label class="sr-only" for="mobile-email">Email</label>
-            <input id="mobile-email" name="email" type="email" placeholder="Enter your email" autocomplete="email" />
-            <button type="submit">Notify me</button>
-          </form>
-          <p class="form-note" role="status" aria-live="polite"></p>
-        </div>
-      </section>
-
-      <section class="v2-section" id="faq" aria-labelledby="faq-title">
-        <p class="v2-kicker">FAQ</p>
-        <h2 id="faq-title" class="v2-title">Questions, answered.</h2>
-        <div class="faq">
-          <details><summary>Does FlowTrakka upload my PDFs?</summary><p>No. Your PDFs are stored in your browser on your device. If you sign in and sync, only reading times and document titles are sent.</p></details>
-          <details><summary>Does it work offline?</summary><p>Yes. After the first load, you can open your library and read without a connection. Your time syncs later if you are signed in.</p></details>
-          <details><summary>Do I need an account?</summary><p>No. You can read and track time without signing in. Sign in with Google only if you want to sync your time or appear on the leaderboard.</p></details>
-          <details><summary>How does it know I am reading?</summary><p>It counts time while the reader is open and you are active. It pauses when you switch tabs, leave the window, or are idle for 30 seconds.</p></details>
-          <details><summary>Can I bring my history from the Chrome extension?</summary><p>Yes. Export a backup from the extension and import it in the web app. Importing the same file twice will not double your hours.</p></details>
-          <details><summary>Is there a mobile app?</summary><p>Not yet. It is coming. For now, add the web app to your home screen from your phone browser.</p></details>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="footer-inner">
-        <a class="footer-brand" href="./index.html" aria-label="FlowTrakka home">
-          <span class="footer-brand-mark" aria-hidden="true"><svg class="mark" viewBox="88 104 336 304" fill="none">
-            <rect x="108" y="124" width="296" height="56" rx="28" fill="currentColor"></rect>
-            <rect x="108" y="228" width="176" height="56" rx="28" fill="currentColor"></rect>
-            <circle cx="344" cy="256" r="36" fill="#34d399"></circle>
-            <rect x="108" y="332" width="236" height="56" rx="28" fill="currentColor" fill-opacity=".3"></rect>
-          </svg></span>
-          <span>FlowTrakka</span>
-        </a>
-        <nav class="footer-nav" aria-label="Footer navigation">
-          <a href="./index.html#how">How it works</a>
-          <a href="https://flowtrakka-pwa.vercel.app" target="_blank" rel="noreferrer">Web app</a>
-          <a href="https://chromewebstore.google.com/detail/flowtrakka-document-focus/bhbljihknmkdfmijnlhhodhngiibagka" target="_blank" rel="noreferrer">Chrome extension</a>
-          <a href="./privacy.html">Privacy</a>
-        </nav>
-        <div class="footer-bottom">
-          <span>Copyright © 2026 FlowTrakka. All rights reserved.</span>
-          <span>Designed for focus, built for privacy.</span>
+<section class="band band-white reveal" id="demo">
+  <div class="wrap">
+    <h2>See a session.</h2>
+    <p class="intro">Three ways a session is counted: a document in the Chrome extension, an AI study chat, and notes on your phone.</p>
+    <div class="showcase">
+      <div class="showcase-chrome">
+        <span class="traffic" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>FlowTrakka</span>
+      </div>
+      <div class="demo-frame" id="demo-frame">
+        <video id="demo-video" class="demo-video" muted playsinline loop preload="metadata" hidden>
+          <!-- Drop the recorded demo in with one line: <source src="demo.mp4" type="video/mp4"> -->
+        </video>
+        <div class="demo-stage" id="demo-stage">
+          <div class="chapter on" data-chapter="0">
+            <div class="laptop">
+              <div class="laptop-screen">
+                <div class="laptop-bar">
+                  <span class="traffic" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span>Lecture 4 · Notes</span>
+                </div>
+                <div class="doc">
+                  <p class="kicker">Chapter 4 · Cellular respiration</p>
+                  <h3>How cells release energy from glucose</h3>
+                  <p>Cells release energy from glucose through a series of linked reactions. The first stage, glycolysis, splits glucose in the cytoplasm and does not need oxygen.</p>
+                  <p>Pyruvate then enters the mitochondria. The citric acid cycle finishes breaking it down and loads electron carriers for the last stage.</p>
+                  <p>Those carriers feed the electron transport chain on the inner mitochondrial membrane, where most of the ATP is made.</p>
+                  <h4>Where the steps run</h4>
+                  <ul>
+                    <li>Glycolysis takes place in the cytoplasm.</li>
+                    <li>The citric acid cycle runs in the mitochondrial matrix.</li>
+                    <li>Oxidative phosphorylation uses the inner membrane.</li>
+                  </ul>
+                  <p class="callout"><b>Definition</b>ATP is the cell’s usable energy currency. Most of it is produced after glycolysis, once oxygen is available.</p>
+                </div>
+                <div class="ext-badge">
+                  <span class="live"><i aria-hidden="true"></i> Extension · Active</span>
+                  <b class="demo-time" data-start="1458">24:18</b>
+                </div>
+              </div>
+              <div class="laptop-base" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="chapter" data-chapter="1">
+            <div class="ai-split">
+              <div class="chat">
+                <div class="chat-head">Claude · lecture notes</div>
+                <div class="chat-body">
+                  <p class="bubble you">Why does glycolysis not need oxygen?</p>
+                  <p class="bubble ai">It splits glucose in the cytoplasm. Oxygen is used later, in the mitochondria.</p>
+                </div>
+              </div>
+              <div class="dash">
+                <div class="dash-head"><span class="live"><i aria-hidden="true"></i> AI study · Active</span><span>Dashboard</span></div>
+                <p class="big demo-time" data-start="1084">18:04</p>
+                <p class="note">This session stays on the dashboard while the chat is open.</p>
+              </div>
+            </div>
+          </div>
+          <div class="chapter" data-chapter="2">
+            <div class="iphone">
+              <span class="side side-action" aria-hidden="true"></span>
+              <span class="side side-vol-up" aria-hidden="true"></span>
+              <span class="side side-vol-down" aria-hidden="true"></span>
+              <span class="side side-power" aria-hidden="true"></span>
+              <div class="iphone-screen">
+                <div class="ios-status" aria-hidden="true">
+                  <span class="ios-time">9:41</span>
+                  <span class="ios-tray">
+                    <svg width="15" height="10" viewBox="0 0 15 10" fill="none"><rect x="0" y="6.2" width="2.2" height="3.8" rx="0.5" fill="#0f172a"/><rect x="3.4" y="4.4" width="2.2" height="5.6" rx="0.5" fill="#0f172a"/><rect x="6.8" y="2.4" width="2.2" height="7.6" rx="0.5" fill="#0f172a"/><rect x="10.2" y="0.4" width="2.2" height="9.6" rx="0.5" fill="#0f172a"/></svg>
+                    <svg width="13" height="10" viewBox="0 0 13 10" fill="none"><path d="M1.1 3.7c3-2.7 7.8-2.7 10.8 0" stroke="#0f172a" stroke-width="1.3" stroke-linecap="round"/><path d="M3.2 5.8c1.8-1.6 4.8-1.6 6.6 0" stroke="#0f172a" stroke-width="1.3" stroke-linecap="round"/><circle cx="6.5" cy="8.3" r="1.05" fill="#0f172a"/></svg>
+                    <svg width="22" height="10" viewBox="0 0 22 10" fill="none"><rect x="0.6" y="0.7" width="18.2" height="8.6" rx="2.2" stroke="#0f172a" stroke-width="1.1"/><rect x="2.1" y="2.2" width="13.4" height="5.6" rx="1.2" fill="#0f172a"/><path d="M20.1 3.3v3.4c.8-.3 1.3-1 1.3-1.7s-.5-1.4-1.3-1.7Z" fill="#0f172a"/></svg>
+                  </span>
+                </div>
+                <div class="island"><span class="sr-only">Studying</span><i aria-hidden="true"></i><b class="demo-time" data-start="566">09:26</b></div>
+                <div class="iphone-body">
+                  <p class="kicker">Biology notes · Chapter 4</p>
+                  <h3>Cellular respiration</h3>
+                  <p>Cells release energy from glucose through a series of linked reactions. Glycolysis starts in the cytoplasm and does not need oxygen.</p>
+                  <p>Pyruvate then enters the mitochondria, where the citric acid cycle finishes breaking it down.</p>
+                  <p>Electron carriers from that cycle feed the inner membrane, where most of the ATP is made.</p>
+                  <h4>Key concepts</h4>
+                  <ul>
+                    <li>Glycolysis runs in the cytoplasm.</li>
+                    <li>The citric acid cycle needs mitochondria.</li>
+                    <li>Most ATP comes from oxidative phosphorylation.</li>
+                  </ul>
+                  <p class="callout"><b>Definition</b>ATP is the cell’s usable energy currency.</p>
+                </div>
+                <span class="home-bar" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-    </footer>
-    <script src="./landing.js"></script>
-  </body>
+      <div class="demo-bar">
+        <button class="demo-toggle" id="demo-toggle" type="button">Play</button>
+        <div class="chapters" id="chapters" role="group" aria-label="Demo chapters">
+          <span class="tab-ink" id="tab-ink" aria-hidden="true"></span>
+          <button type="button" data-chapter="0" aria-pressed="true">Laptop</button>
+          <button type="button" data-chapter="1" aria-pressed="false">AI study</button>
+          <button type="button" data-chapter="2" aria-pressed="false">Phone</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-tint reveal" id="features">
+  <div class="wrap">
+    <h2>What it keeps.</h2>
+    <div class="feature-grid">
+      <article class="feature">
+        <h3>Active study only</h3>
+        <p>The clock pauses when you switch tabs, leave the window, or sit idle for 30 seconds.</p>
+      </article>
+      <article class="feature">
+        <h3>Files stay local</h3>
+        <p>Your documents and slides stay on your device. FlowTrakka does not upload them.</p>
+      </article>
+      <article class="feature">
+        <h3>Works offline</h3>
+        <p>After the first load, you can open your library and keep studying without a connection.</p>
+      </article>
+      <article class="feature">
+        <h3>Streaks, if you want</h3>
+        <p>Set a daily goal and build a streak. Sign in only if you want to sync your time.</p>
+      </article>
+    </div>
+    <div class="anywhere" id="anywhere">
+      <h3>Wherever you study.</h3>
+      <p>Use the <a href="https://chromewebstore.google.com/detail/flowtrakka-document-focus/bhbljihknmkdfmijnlhhodhngiibagka">Chrome extension</a> on pages you already have open, or study in the <a href="https://flowtrakka-pwa.vercel.app/">web app</a>. The count follows you on a phone or a laptop, through documents, slides, and notes, or while you study with AI tools.</p>
+      <ul class="places">
+        <li>Phone</li>
+        <li>Laptop</li>
+        <li>Documents and slides</li>
+        <li>AI study</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band band-white reveal" id="group">
+  <div class="wrap">
+    <div class="streak-showcase">
+      <div>
+        <h2>Streaks, and a study board if you want one</h2>
+        <p class="intro">A streak is a quiet record of showing up. The study board is optional: see who studied today, and check in when someone has gone quiet.</p>
+        <ul class="streak-points">
+          <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.4 11l6.1-6.4" stroke="#93c5fd" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Set a daily goal and keep the streak</li>
+          <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.4 11l6.1-6.4" stroke="#93c5fd" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Track reading without an account</li>
+          <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.4 11l6.1-6.4" stroke="#93c5fd" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Join the study board only if you sign in</li>
+        </ul>
+      </div>
+      <div class="streak-cards">
+        <article class="streak-card" aria-label="Sample six-day streak">
+          <p class="label">Your streak</p>
+          <p class="days">6 <span>days</span></p>
+          <div class="heat" aria-hidden="true">
+            <i class="on"></i><i class="mid"></i><i class="on"></i><i></i><i class="on"></i><i class="mid"></i><i class="on"></i>
+            <i class="mid"></i><i class="on"></i><i class="on"></i><i class="mid"></i><i></i><i class="on"></i><i class="mid"></i>
+            <i class="on"></i><i class="on"></i><i class="mid"></i><i class="on"></i><i class="on"></i><i class="mid"></i><i class="today"></i>
+          </div>
+          <p class="heat-legend"><span><i></i>Goal reached</span><span><i class="today"></i>Today</span></p>
+        </article>
+        <article class="board-card" aria-label="Sample study board">
+          <div class="board-top">
+            <p class="label">Study board</p>
+            <span class="optional">Optional</span>
+          </div>
+          <div class="person"><div><b>Amara</b><div class="src">Laptop</div></div><div class="when">Studied today</div></div>
+          <div class="person"><div><b>Ken</b><div class="src">Phone</div></div><div class="when">Studied today</div></div>
+          <button class="person quiet" id="checkin" type="button" aria-pressed="false">
+            <div><b>Tunde</b><div class="src">Quiet for 3 days</div></div>
+            <div class="when" id="checkin-label">Check in</div>
+          </button>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="close reveal">
+  <div class="wrap close-inner">
+    <h2>Start your next study session.</h2>
+    <p>Add the extension and study where you already are, or open the web app.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/flowtrakka-document-focus/bhbljihknmkdfmijnlhhodhngiibagka">Add the Chrome extension</a>
+      <a class="btn btn-ghost" href="https://flowtrakka-pwa.vercel.app/">Open the web app</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-foot">
+  <div class="wrap foot">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#1d4ed8"/><rect x="7" y="8.2" width="18" height="3.2" rx="1.6" fill="#ffffff"/><rect x="7" y="14.4" width="10.2" height="3.2" rx="1.6" fill="#ffffff"/><circle cx="22.4" cy="16" r="2.15" fill="#bfdbfe"/><rect x="7" y="20.6" width="14" height="3.2" rx="1.6" fill="#ffffff" fill-opacity=".45"/></svg></span>
+      FlowTrakka
+    </a>
+    <a href="./privacy.html">Privacy</a>
+    <span>Copyright © 2026 FlowTrakka</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var nav = document.querySelector('.nav');
+  var btn = document.querySelector('.menu-btn');
+  btn.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  document.querySelectorAll('.nav-links a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      nav.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.setAttribute('aria-label', 'Open menu');
+    });
+  });
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var heroTime = document.getElementById('hero-time');
+  var heroReader = document.getElementById('hero-reader');
+  var idleToggle = document.getElementById('idle-toggle');
+  var heroStatus = document.getElementById('hero-status-text');
+  var heroSecs = 24 * 60 + 24;
+  var heroIdle = false;
+  function fmt(s) {
+    var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60;
+    return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(x).padStart(2, '0');
+  }
+  function fmtShort(s) {
+    var m = Math.floor(s / 60), x = s % 60;
+    return String(m).padStart(2, '0') + ':' + String(x).padStart(2, '0');
+  }
+  function showTime(el, s) {
+    el.textContent = el.closest('.island') ? fmtShort(s) : fmt(s);
+  }
+  function setIdle(on) {
+    heroIdle = on;
+    heroReader.classList.toggle('is-idle', on);
+    heroStatus.textContent = on ? 'Paused' : 'Reading now';
+    idleToggle.textContent = on ? 'Resume reading' : 'Simulate idle';
+  }
+  idleToggle.addEventListener('click', function () { setIdle(!heroIdle); });
+  setInterval(function () {
+    if (heroIdle) return;
+    heroSecs += 1;
+    heroTime.textContent = fmt(heroSecs);
+  }, 1000);
+
+  if (!reduce) {
+    document.documentElement.classList.add('motion');
+    var reveals = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('in');
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.16, rootMargin: '0px 0px -8% 0px' });
+      reveals.forEach(function (section) { observer.observe(section); });
+    } else {
+      reveals.forEach(function (section) { section.classList.add('in'); });
+    }
+  }
+
+  var checkin = document.getElementById('checkin');
+  var checkinLabel = document.getElementById('checkin-label');
+  checkin.addEventListener('click', function () {
+    var sent = checkin.classList.toggle('sent');
+    checkin.classList.toggle('quiet', !sent);
+    checkin.setAttribute('aria-pressed', sent ? 'true' : 'false');
+    checkinLabel.textContent = sent ? 'Check-in sent' : 'Check in';
+  });
+
+  var video = document.getElementById('demo-video');
+  var stage = document.getElementById('demo-stage');
+  var frame = document.getElementById('demo-frame');
+  var toggle = document.getElementById('demo-toggle');
+  var chapters = document.querySelectorAll('.chapter');
+  var chapterBtns = document.querySelectorAll('#chapters button');
+  var chapterNav = document.getElementById('chapters');
+  var tabInk = document.getElementById('tab-ink');
+  var hasClip = !!video.querySelector('source');
+  var playing = false;
+  var current = 0;
+  var ticks = 0;
+
+  function placeInk() {
+    var active = chapterBtns[current];
+    if (!active || !tabInk) return;
+    tabInk.style.width = active.offsetWidth + 'px';
+    tabInk.style.transform = 'translateX(' + active.offsetLeft + 'px)';
+  }
+  function showChapter(index) {
+    var previous = chapters[current];
+    current = index;
+    chapters.forEach(function (chapter, i) {
+      chapter.classList.toggle('on', i === index);
+      chapter.classList.toggle('leaving', chapter === previous && i !== index);
+    });
+    chapterBtns.forEach(function (button, i) { button.setAttribute('aria-pressed', i === index ? 'true' : 'false'); });
+    placeInk();
+  }
+  function setPlaying(on) {
+    playing = on;
+    toggle.textContent = on ? 'Pause' : 'Play';
+    frame.classList.toggle('is-playing', on);
+    if (hasClip) {
+      if (on) video.play();
+      else video.pause();
+    }
+  }
+  if (hasClip) {
+    video.hidden = false;
+    stage.hidden = true;
+    chapterNav.hidden = true;
+    video.muted = true;
+  }
+  function togglePlay() { setPlaying(!playing); }
+  toggle.addEventListener('click', togglePlay);
+  chapterBtns.forEach(function (button) {
+    button.addEventListener('click', function () {
+      showChapter(Number(button.getAttribute('data-chapter')));
+      ticks = 0;
+    });
+  });
+  var demoTimes = document.querySelectorAll('.demo-time');
+  demoTimes.forEach(function (el) {
+    el.dataset.secs = el.getAttribute('data-start');
+    showTime(el, Number(el.dataset.secs));
+  });
+  placeInk();
+  window.addEventListener('resize', placeInk);
+  window.addEventListener('load', placeInk);
+  if (!hasClip) {
+    setInterval(function () {
+      demoTimes.forEach(function (el) {
+        var next = Number(el.dataset.secs) + 1;
+        el.dataset.secs = String(next);
+        showTime(el, next);
+      });
+      if (!playing || reduce) return;
+      ticks += 1;
+      if (ticks % 7 === 0) showChapter((current + 1) % chapters.length);
+    }, 1000);
+  }
+})();
+</script>
+<script>
+// Anonymous visit counts: a random id for this browser, sent once per page view
+// and once per click on the web app or Chrome extension links, with the referring
+// host or utm_source. Nothing is sent when Do Not Track or Global Privacy Control is on.
+(function countVisit() {
+  var base = document.querySelector('meta[name="flowtrakka-metrics-base"]');
+  base = base && base.content ? base.content.replace(/\/$/, '') : '';
+  var optedOut = navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true;
+  if (!base || optedOut) return;
+
+  var id;
+  try {
+    id = localStorage.getItem('ft_landing_id');
+    if (!id || !/^[A-Za-z0-9_-]{16,64}$/.test(id)) {
+      var bytes = crypto.getRandomValues(new Uint8Array(16));
+      id = btoa(String.fromCharCode.apply(null, bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      localStorage.setItem('ft_landing_id', id);
+    }
+  } catch (err) {
+    return;
+  }
+
+  function send(body) {
+    var payload = { anon_id: id };
+    Object.keys(body).forEach(function (key) { payload[key] = body[key]; });
+    var json = JSON.stringify(payload);
+    var url = base + '/api/metrics/landing';
+    try {
+      if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([json], { type: 'text/plain' }))) return;
+    } catch (err) {}
+    fetch(url, { method: 'POST', body: json, keepalive: true, mode: 'no-cors' }).catch(function () {});
+  }
+
+  var utm = new URLSearchParams(location.search).get('utm_source');
+  var referrer = '';
+  try {
+    var host = document.referrer ? new URL(document.referrer).hostname : '';
+    if (host !== location.hostname) referrer = host;
+  } catch (err) {}
+  send({ kind: 'view', source: utm || referrer });
+
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest && event.target.closest('a[href]');
+    if (!link) return;
+    var href = link.href;
+    var target = href.indexOf('https://flowtrakka-pwa.vercel.app') === 0 ? 'app'
+      : href.indexOf('https://chromewebstore.google.com/') === 0 ? 'extension' : '';
+    if (target) send({ kind: 'click', target: target });
+  });
+})();
+</script>
+</body>
 </html>
